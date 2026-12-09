@@ -21,6 +21,7 @@ The requirements were prioritised with MoSCoW, and the tests were written as num
 | Folder | What it contains |
 |---|---|
 | [car-firmware](car-firmware) | ESP32 firmware for the car, with radio control, motor and steering, crash detection and the server connection |
+| [car-firmware-bluetooth](car-firmware-bluetooth) | A later version of the car firmware, made after the course, driven by a Bluetooth game controller |
 | [controller-firmware](controller-firmware) | ESP32 firmware for the hand controller, reading the buttons and sending them over radio |
 | [leaderboard-server](leaderboard-server) | Java server with match setup, leaderboard and a control panel for the cars and arena |
 | [pcb](pcb) | Schematic and board layout for the car's circuit board, made in EasyEDA |
