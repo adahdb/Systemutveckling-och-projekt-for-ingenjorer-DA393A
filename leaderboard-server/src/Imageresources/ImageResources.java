@@ -9,19 +9,19 @@ public class ImageResources {
     }
 
     public BufferedImage getTankImage() {
-        return getBufferedImage("/images/3.jpg");
+        return getBufferedImage("/Images/3.jpg");
     }
 
     public BufferedImage getTractorImage() {
-        return getBufferedImage("/images/4.jpg");
+        return getBufferedImage("/Images/4.jpg");
     }
 
     public BufferedImage getRaceCarRedImage() {
-        return getBufferedImage("/images/obi2.jpg");
+        return getBufferedImage("/Images/obi2.jpg");
     }
 
     public BufferedImage getRaceCarBlueImage() {
-        return getBufferedImage("/images/OIP1.jpg");
+        return getBufferedImage("/Images/OIP1.jpg");
     }
     public BufferedImage getBakgroundImage(){
         return getBufferedImage("/Images/Background.jpg");

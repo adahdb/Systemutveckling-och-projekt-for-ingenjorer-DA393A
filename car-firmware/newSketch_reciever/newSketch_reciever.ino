@@ -103,6 +103,7 @@ void setup() {
   while (!connectionStatus) {
     delay(500);
     Serial.print(".");
+    connectionStatus = client.connect(server, port);
   }
   Serial.println("Connected to WiFi and server.");
   client.println("Hello from car1");

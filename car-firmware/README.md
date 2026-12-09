@@ -16,7 +16,7 @@ Crash detection uses an ADXL345 accelerometer over I2C, set to full resolution a
 
 ## How it works
 
-Everything is in `newSketch_reciever/newSketch_reciever.ino`. `setup()` handles the WiFi and server connection, the hardware setup and the wait for `start`, and then creates the four tasks. `loop()` is empty because all the work happens in the tasks. The WiFi name, password and server address are set at the top of the file, and the name and password are placeholders here.
+Everything is in `newSketch_reciever/newSketch_reciever.ino`. `setup()` handles the WiFi and server connection, the hardware setup and the wait for `start`, and then creates the four tasks. `loop()` is empty because all the work happens in the tasks. The WiFi name, password and server address are set at the top of the file, and the name and password are placeholders here. The car talks to its server on port 8080 with the messages above, which is not the same protocol as the leaderboard server in this repository uses.
 
 ## Hardware, language and tools
 

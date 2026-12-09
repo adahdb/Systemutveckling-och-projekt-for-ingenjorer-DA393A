@@ -311,7 +311,7 @@ public class MyServer {
         // Skicka till ESP32 bilar
         int sentCount = 0;
         for (ClientConnection client : connectedClients) {
-            if ("ESP32".equals(client.clientType)) {
+            if (!"ESP8266".equals(client.clientType)) {
                 try {
                     if (client.output != null && client.socket.isConnected()) {
                         client.output.println(message);
