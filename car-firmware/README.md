@@ -14,10 +14,16 @@ The rest of the work is split into FreeRTOS tasks pinned to the ESP32's two core
 
 Crash detection uses an ADXL345 accelerometer over I2C, set to full resolution and a range of ±16 g. The task calculates the total acceleration from the three axes and compares it with the previous reading. When the change is larger than 2 g it counts as a crash and the car sends `Collision` to the server over the TCP connection.
 
+## Circuit board
+
+The car's electronics sit on a circuit board the group designed for the car. A circuit diagram was drawn first and used as the basis for the board, which connects the ESP32, the NRF24L01 radio, the L298N motor driver board, the steering servo and the power supply in one place, so that connections do not come loose when the cars crash. The ESP32 is mounted on the board, and the radio is soldered on through an adapter with its own voltage regulator and capacitor that gives it a stable 3.3 V. The board was replaced by a new version during the project.
+
+Getting the power right took several attempts, which are recorded in the test protocols. Power over USB from a computer was not enough for the motor, which only twitched. A 9 V battery connected straight to the board's 5 V line made the motor work but also put the battery directly on the ESP32's 5 V input, which risks damaging it. The final solution connects the 9 V battery to the motor driver's 12 V input, which has its own voltage regulator, and feeds the regulated 5 V from the driver back to the board's 5 V line with a shared ground. A later fault where the motor only ran forwards was traced with a multimeter to a weak solder joint between an ESP32 pin and the board, and was fixed by soldering it again.
+
 ## How it works
 
 Everything is in `newSketch_reciever/newSketch_reciever.ino`. `setup()` handles the WiFi and server connection, the hardware setup and the wait for `start`, and then creates the four tasks. `loop()` is empty because all the work happens in the tasks. The WiFi name, password and server address are set at the top of the file, and the name and password are placeholders here. The car talks to its server on port 8080 with the messages above, which is not the same protocol as the leaderboard server in this repository uses.
 
 ## Hardware, language and tools
 
-ESP32, NRF24L01 radio module, a motor driver board with one DC motor, a steering servo, an ADXL345 accelerometer and a battery pack. Written in C++ with the Arduino libraries RF24, ESP32Servo, WiFi and Wire, and FreeRTOS, in the Arduino IDE.
+ESP32 on a custom circuit board, NRF24L01 radio module on a 3.3 V adapter, an L298N motor driver board with one DC motor, a steering servo, an ADXL345 accelerometer and a 9 V battery. Written in C++ with the Arduino libraries RF24, ESP32Servo, WiFi and Wire, and FreeRTOS, in the Arduino IDE.
