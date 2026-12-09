@@ -23,6 +23,7 @@ The requirements were prioritised with MoSCoW, and the tests were written as num
 | [car-firmware](car-firmware) | ESP32 firmware for the car, with radio control, motor and steering, crash detection and the server connection |
 | [controller-firmware](controller-firmware) | ESP32 firmware for the hand controller, reading the buttons and sending them over radio |
 | [leaderboard-server](leaderboard-server) | Java server with match setup, leaderboard and a control panel for the cars and arena |
+| [pcb](pcb) | Schematic and board layout for the car's circuit board, made in EasyEDA |
 | [match-setup-prototype](match-setup-prototype) | An early Java prototype of the match setup windows from before the first sprint |
 
 The car firmware and the leaderboard server in this repository do not use the same port or the same messages. The car connects on port 8080, reports hits with `Collision` and waits for `start`, while the server listens on port 6000, expects lines such as `BIL1:KROCK` and sends `START`. The code for the arena gates is not included.
